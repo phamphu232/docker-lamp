@@ -1,4 +1,4 @@
-version: '3.7'
+# version: '3.7'
 
 networks:
   net1:
@@ -32,16 +32,16 @@ services:
     extra_hosts:
       - 'host.docker.internal:host-gateway'
 
-  nettools:
-    image: phamphu232/nettools
-    container_name: nettools
-    network_mode: "container:app"
-    volumes:
-      ## localtime linux only
-      - /etc/localtime:/etc/localtime:ro
-      - ./script:/script
-      - ./www:/var/www
-    working_dir: /var/www
-    depends_on:
-      - app
-    command: ["tail", "-f", "/dev/null"]
+  # nettools:
+  #   image: phamphu232/nettools
+  #   container_name: nettools
+  #   network_mode: "container:app"
+  #   volumes:
+  #     ## localtime linux only
+  #     - /etc/localtime:/etc/localtime:ro
+  #     - ./script:/script
+  #     - ./www:/var/www
+  #   working_dir: /var/www
+  #   depends_on:
+  #     - app
+  #   command: ["tail", "-f", "/dev/null"]
