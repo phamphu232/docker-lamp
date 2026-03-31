@@ -1,13 +1,12 @@
-# version: '3.7'
-
 networks:
   net1:
     driver: bridge
 
 services:
   app:
-    image: docker.io/ubuntu:22.04
+    image: php-apache:v1
     container_name: app
+    hostname: app
     networks:
       - net1
     ports:
@@ -15,33 +14,22 @@ services:
       - '${APACHE_PORT_SECURE:-443}:443'
     volumes:
       ## localtime linux only
-      - /etc/localtime:/etc/localtime:ro
+      # - /etc/localtime:/etc/localtime:ro
       - ./apache2/apache2.conf:/etc/apache2/apache2.conf
       - ./apache2/sites-enabled:/etc/apache2/sites-enabled
+      - ./php/5.6/cli/php.ini:/etc/php/5.6/cli/php.ini
+      - ./php/7.2/cli/php.ini:/etc/php/7.2/cli/php.ini
+      - ./php/7.3/cli/php.ini:/etc/php/7.3/cli/php.ini
+      - ./php/8.3/cli/php.ini:/etc/php/8.3/cli/php.ini
+      - ./php/5.6/mods-available/xdebug.ini:/etc/php/5.6/mods-available/xdebug.ini
+      - ./php/7.2/mods-available/xdebug.ini:/etc/php/7.2/mods-available/xdebug.ini
+      - ./php/7.3/mods-available/xdebug.ini:/etc/php/7.3/mods-available/xdebug.ini
+      - ./php/8.3/mods-available/xdebug.ini:/etc/php/8.3/mods-available/xdebug.ini
       - ./entrypoint:/entrypoint
       - ./script:/script
       - ./www:/var/www
     working_dir: /var/www
-    environment:
-      UID: '${UID:-1000}'
-      GID: '${GID:-1000}'
-    # user: '${UID:-1000}:${GID:-1000}'
-    ## command: ["tail", "-f", "/dev/null"]
     command: /entrypoint
     restart: unless-stopped
     extra_hosts:
       - 'host.docker.internal:host-gateway'
-
-  # nettools:
-  #   image: phamphu232/nettools
-  #   container_name: nettools
-  #   network_mode: "container:app"
-  #   volumes:
-  #     ## localtime linux only
-  #     - /etc/localtime:/etc/localtime:ro
-  #     - ./script:/script
-  #     - ./www:/var/www
-  #   working_dir: /var/www
-  #   depends_on:
-  #     - app
-  #   command: ["tail", "-f", "/dev/null"]

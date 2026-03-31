@@ -1,9 +1,10 @@
 #!/bin/sh
+
 # set -e;
 
 STARTUP_PHP=/script/startup
 
-INITIALIZED=/initialized
+INITIALIZED=/script/initialized
 
 if [ ! -e ${INITIALIZED} ]; then
   echo "=== Begin Setup ==="

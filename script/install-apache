@@ -1,21 +1,25 @@
 #!/bin/sh
 
-APACHE2_VERSION="$1"
+USER_ID="$1"
+GROUP_ID="$2"
+APACHE2_VERSION="$3"
 
 DEBIAN_FRONTEND=noninteractive
 
 userdel www-data
-groupadd -g ${GID} www-data
-useradd -u ${UID} -g ${GID} -d /var/www -M -s /usr/sbin/nologin www-data
+groupadd -g ${GROUP_ID} www-data
+useradd -u ${USER_ID} -g ${GROUP_ID} -d /var/www -M -s /usr/sbin/nologin www-data
 
 if [ -z ${APACHE2_VERSION} ]; then
-  apt-get update && apt-get -y install apache2=2.4.52-1ubuntu4.9
+  apt-get update && apt-get -y install apache2
 else
   apt-get update && apt-get -y install apache2=${APACHE2_VERSION}
 fi
 
 chown -R www-data:www-data /etc/apache2
 chown -R www-data:www-data /var/www
+chmod -R 777 /var/log/apache2
+chmod -R 777 /var/run/apache2
 
 a2enmod actions alias proxy proxy_http proxy_fcgi rewrite socache_shmcb ssl setenvif
 service apache2 restart

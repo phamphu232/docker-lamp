@@ -24,6 +24,7 @@ apt-add-repository ppa:ondrej/php -y && apt-get install -y \
   php${PHP_VERSION}-dev \
   php${PHP_VERSION}-enchant \
   php${PHP_VERSION}-fpm \
+  php${PHP_VERSION}-ftp \
   php${PHP_VERSION}-gd \
   php${PHP_VERSION}-gmp \
   php${PHP_VERSION}-intl \
@@ -35,6 +36,7 @@ apt-add-repository ppa:ondrej/php -y && apt-get install -y \
   php${PHP_VERSION}-mysql \
   php${PHP_VERSION}-odbc \
   php${PHP_VERSION}-pspell \
+  php${PHP_VERSION}-redis \
   php${PHP_VERSION}-snmp \
   php${PHP_VERSION}-soap \
   php${PHP_VERSION}-sockets \

@@ -1,26 +1,42 @@
 # docker-lamp
 
-```
+
 ## Setup
-chomd +x install && ./install
 
-# OR
+```
+## Build image
+docker build --no-cache -t php-apache:v1 -f ./Dockerfile .
 
+## Start container
 docker compose up -d
-docker exec -it app bash -c "/script/install-apache"
-docker exec -it app bash -c "/script/install-php 7.3 dev"
-docker exec -it app bash -c "/script/install-php 7.2 dev"
-docker exec -it app bash -c "/script/install-php 5.6 dev"
+```
 
+## Useful commands
+
+```
+docker run -it --name app-test --rm php-apache:v1
+
+## Install Other PHP Version(if needed)
+docker exec -it app bash -c "/script/install-php 8.4 dev"
+
+## Stop container
 docker compose stop -t 0 app
+
+## Remove container
 docker compose rm -f app
+
+## Start container
 docker compose up -d app
+
+## Logs
 docker compose logs app
+
+## List containers
 docker ps
 ```
 
-```
 ## Change default php version
+```
 PHP_VERSION=7.3
 update-alternatives --set php $(which php${PHP_VERSION}) \
 && update-alternatives --set phar $(which phar${PHP_VERSION}) \
